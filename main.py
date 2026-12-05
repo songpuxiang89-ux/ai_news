@@ -3,6 +3,7 @@ from email.utils import parsedate_to_datetime
 import feedparser
 now=datetime.now(timezone.utc)
 limit=now-timedelta(hours=72)
+companies=["NVIDIA", "OpenAI", "Google", "富士通", "ソフトバンク","メルカリ"]
 
 urls=["https://rss.itmedia.co.jp/rss/2.0/aiplus.xml",
     "https://rss.itmedia.co.jp/rss/2.0/news_bursts.xml",]
@@ -12,6 +13,9 @@ for url in urls:
 	for entry in news.entries:
 		published=parsedate_to_datetime(entry.published)
 		if published>=limit:
-			print(entry.title)
-			print(entry.link)
-			print(entry.published)
+			for company_name in companies:
+				if company_name in entry.title:
+					print(company_name)
+					print(entry.title)
+					print(entry.link)
+					print(entry.published)
