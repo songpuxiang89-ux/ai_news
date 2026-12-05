@@ -7,15 +7,19 @@ companies=["NVIDIA", "OpenAI", "Google", "富士通", "ソフトバンク","メ�
 
 urls=["https://rss.itmedia.co.jp/rss/2.0/aiplus.xml",
     "https://rss.itmedia.co.jp/rss/2.0/news_bursts.xml",]
+seen =[]
 
 for url in urls:
 	news = feedparser.parse(url)
 	for entry in news.entries:
 		published=parsedate_to_datetime(entry.published)
 		if published>=limit:
-			for company_name in companies:
-				if company_name in entry.title:
-					print(company_name)
-					print(entry.title)
-					print(entry.link)
-					print(entry.published)
+			if entry.link not in seen:
+				for company_name in companies:
+					if company_name in entry.title:
+						print(company_name)
+						print(entry.title)
+						print(entry.link)
+						print(entry.published)
+						seen.append(entry.link)
+						break
