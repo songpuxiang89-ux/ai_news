@@ -22,10 +22,7 @@ for url in urls:
 			if entry.link not in seen:
 				for company_name in companies:
 					if company_name in entry.title:
-						print(company_name)
-						print(entry.title)
-						print(entry.link)
-						print(entry.published)
+						ws.append([company_name, entry.title, entry.link, entry.published, news.feed.title])
 						seen.append(entry.link)
 						break
 wb.save("ai_news.xlsx")
