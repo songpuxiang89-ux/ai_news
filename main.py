@@ -1,13 +1,11 @@
 import feedparser
 
-url="https://rss.itmedia.co.jp/rss/2.0/aiplus.xml"
-news=feedparser.parse(url)
+urls=["https://rss.itmedia.co.jp/rss/2.0/aiplus.xml",
+    "https://rss.itmedia.co.jp/rss/2.0/news_bursts.xml",]
 
-first=news.entries[0]
-print(first.title)
-print(first.link)
-
-for entry in news.entries:
-	print(entry.title)
-	print(entry.link)
+for url in urls:
+	news = feedparser.parse(url)
+	for entry in news.entries:
+		print(entry.title)
+		print(entry.link)
 
