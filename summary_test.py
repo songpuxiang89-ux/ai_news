@@ -8,9 +8,12 @@ feed = feedparser.parse(url)
 entry= feed.entries[0]
 
 prompt=f"""次の記事を100字程度で要約してください
+
+ルール：
 ・要約の文章のみを出力してください
 ・注意書きや前置きは必要ありません
 ・タイトルと説明に書かれている内容のみを使用してください
+・文字数やカッコ書きの補足は書かない
 
 タイトル：{entry.title}
 要約文：{entry.summary}"""
@@ -18,7 +21,7 @@ prompt=f"""次の記事を100字程度で要約してください
 load_dotenv()
 client = genai.Client(api_key=os.getenv("GEMINI_API_KEY"))
 response = client.models.generate_content(
-    model="gemini-4-hydrogen",
+    model="gemini-3.5-flash-lite",
     contents=prompt,
 )
 print("タイトル：",entry.title)
