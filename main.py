@@ -38,6 +38,8 @@ companies=["NVIDIA", "OpenAI", "Google", "富士通", "ソフトバンク","メ�
 urls=["https://rss.itmedia.co.jp/rss/2.0/aiplus.xml",
     "https://rss.itmedia.co.jp/rss/2.0/news_bursts.xml",]
 seen =[]
+count=0
+MAX_SUMMARY=10
 
 wb=Workbook()
 ws=wb.active
@@ -51,10 +53,14 @@ for url in urls:
 			if entry.link not in seen:
 				for company_name in companies:
 					if company_name in entry.title:
-						summary =summarize(entry)
+						if count < MAX_SUMMARY:
+							summary =summarize(entry)
+							count+=1
+							time.sleep(2)
+						else:
+							summary="上限のため中断"
 						ws.append([company_name, entry.title, entry.link, entry.published, news.feed.title,summary])
 						seen.append(entry.link)
-						time.sleep(2)
 						break
 wb.save("ai_news.xlsx")
 print("保存しました")
