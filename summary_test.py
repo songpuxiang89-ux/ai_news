@@ -1,11 +1,12 @@
+import re
 import os
 from dotenv import load_dotenv
 from google import genai
 import feedparser
+import time
 
 url = "https://rss.itmedia.co.jp/rss/2.0/aiplus.xml"
 feed = feedparser.parse(url)
-entry= feed.entries[0]
 
 load_dotenv()
 client = genai.Client(api_key=os.getenv("GEMINI_API_KEY"))
@@ -20,13 +21,17 @@ def summarize(entry):
 ・文字数やカッコ書きの補足は書かない
 
 タイトル：{entry.title}
-要約文：{entry.summary}"""
+説明：{entry.summary}"""
 
     response = client.models.generate_content(
     model="gemini-3.5-flash-lite",
     contents=prompt,
 )
-    return response.text
+    text=response.text
+    return re.sub(r"（\d+文?字）$","",text).strip()
 
-print("タイトル：", entry.title)
-print("要約：", summarize(entry))
+for entry in feed.entries[:3]:
+    print("タイトル：", entry.title)
+    print("要約：", summarize(entry))
+    time.sleep(2)
+
