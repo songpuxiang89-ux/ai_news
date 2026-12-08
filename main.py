@@ -54,7 +54,11 @@ for url in urls:
 				for company_name in companies:
 					if company_name in entry.title:
 						if count < MAX_SUMMARY:
-							summary =summarize(entry)
+							try:
+								summary =summarize(entry)
+							except Exception as e:
+								print("要約失敗:",entry.title,e)
+								summary = "（要約失敗）"	
 							count+=1
 							time.sleep(2)
 						else:
