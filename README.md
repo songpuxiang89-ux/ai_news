@@ -59,3 +59,16 @@ AIに関連する情報を素早く、まとめたものを収集するため
 2. `.env` ファイルに `GEMINI_API_KEY=あなたのキー` と書く
 3. `pip install feedparser openpyxl google-genai python-dotenv`
 4. `python main.py`
+
+## ★3 株価の取得(yfinance)
+
+記事に登場した企業の株価(最新の終値)と前日比を、yfinanceで取得してExcelに追加します。
+
+### 工夫した点
+- 企業名と証券コードを辞書(dict)で管理し、日本株(例：6702.T)と米国株(例：NVDA)の両方に対応
+- 非上場の企業(OpenAI)は「非上場」と表示
+- 一度取得した株価を覚えておき(stock_cache)、同じ企業を何度も取りに行かないようにした
+- 株価の取得に失敗しても、プログラムが止まらないようにした(try/except)
+
+### 追加のインストール
+pip install yfinance
